@@ -1,0 +1,1773 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage{geometry}
+\geometry{margin=1in}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{lmodern}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{framed}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{pythonstyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2,
+    language=Python
+}
+
+\lstdefinestyle{sqlstyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2,
+    language=SQL
+}
+
+\lstset{style=pythonstyle}
+
+
+
+
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{Maze Game Application}
+\lhead{Python Project Report}
+\rfoot{Page \thepage}
+\setstretch{1.5}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{4cm}
+    
+    {\Huge\bfseries AISSCE Computer Synopsis \\[0.3cm] MAZE GAME \par}
+    
+    \vspace{4cm}
+    {\Large Using the Python Programming Language\par}
+    
+    \vspace{2cm}
+    {\large Prepared by:\par}
+    \vspace{0.5cm}
+    {\large\bfseries Abhik Garai 12I \par}
+    {\large\bfseries Anushtup Chatterjee 12I \par}
+    {\large\bfseries Parthiv Pal 12I \par}
+    {\large\bfseries Shomili Saha 12I \par}
+    
+    \vfill
+    {\large Date: \textbf{28 July 2025}\par}
+\end{titlepage}
+
+\newpage
+
+
+\section*{Certificate}
+
+This is to certify that the project report titled \textbf{“Maze Game”} has been successfully completed and submitted by the following students of Class 12I of Delhi Public School, Ruby Park:
+
+\begin{itemize}
+    \item Abhik Garai
+    \item Anushtup Chatterjee
+    \item Parthiv Pal
+    \item Shomili Saha
+\end{itemize}
+
+as part of the assessment for the \textbf{All India Senior School Certificate Examination (AISSCE)} in Computer Science. The project is an original and authentic piece of work completed under my supervision.
+
+\vspace{1cm}
+
+\noindent
+\textbf{Verified and Certified by:}
+
+\vspace{1cm}
+
+\begin{framed}
+    \vspace{2cm}
+    \noindent
+    \textbf{Signature of Teacher:} \hfill \\
+    \vspace{0.2cm}
+    \textbf{Name:} \underline{\hspace{5cm}} \hfill \\
+    \vspace{0.2cm}
+    \textbf{Date:} \underline{\hspace{5cm}} \hfill
+\end{framed}
+\newpage
+\vspace{1cm}
+
+\section*{Credits and Acknowledgements}
+
+I extend my heartfelt appreciation to my esteemed Computer Science teacher, Mr. Anirban Sinha, for his invaluable guidance, unwavering support, meticulous supervision, insightful constructive feedback, and thoughtful recommendations throughout the development of this project. His expertise and dedication have been pivotal in shaping this endeavor.
+
+
+I am equally indebted to my dedicated team members, whose collective efforts, encouragement, collaborative suggestions, iterative refinements, and innovative 
+solutions have been instrumental in the successful realization of this undertaking.
+
+
+I am profoundly grateful and extend my sincere acknowledgments to the Principal, Mrs. Joyoti Chaudhuri, of Delhi Public School, Ruby Park, Kolkata, for her visionary leadership and unyielding encouragement, and for providing a conducive environment that facilitated the execution of this project.
+
+
+\newpage
+\tableofcontents
+\newpage
+
+\section{Objective}
+
+The primary objective of this project is to design and implement a 2D maze game using the Python programming language and the \textbf{Pygame} library for graphical rendering. The game aims to challenge players with procedurally generated mazes and limited visibility, fostering strategic thinking, spatial reasoning, and reflex development. Player scores and achievements are persistently stored using \textbf{MySQL}, showcasing practical implementation of database connectivity and data persistence in real-world applications.
+
+\section{Aim}
+
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Skill Development:} Develop player dexterity via responsive input handling (keyboard/touchscreen).
+    \item \textbf{Conceptual Learning:} Solidify spatial concepts like directions, start/end, and navigation.
+    \item \textbf{Problem Solving:} Reinforce trial-and-error learning and logical deduction via maze puzzles.
+    \item \textbf{Memory Training:} Encourage pattern recognition and memory recall in maze traversal.
+    \item \textbf{Python Mastery:} Deepen technical skills in Python, Pygame, and SQL through practical coding.
+    \item \textbf{Software Engineering:} Introduce design patterns like game loops, event handling, and modular programming.
+\end{enumerate}
+
+\section{Technical Architecture and Mechanism}
+
+\subsection{Software Stack Overview}
+\begin{itemize}
+    \item \textbf{Frontend:} Pygame for rendering 2D graphics, animations, and handling user input events.
+    \item \textbf{Backend:} Python (core logic) and MySQL (persistent storage of scores and player data).
+    \item \textbf{Libraries Used:} 
+    \begin{itemize}
+        \item \texttt{pygame} – for graphics and game loop management.
+        \item \texttt{mysql.connector} – for database connectivity with MySQL.
+        \item \texttt{random} – for procedural maze generation.
+        \item \texttt{time} – for implementing timers and delays.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Game Loop Mechanism}
+
+The game operates on a traditional \textbf{main game loop} structure, composed of:
+\begin{enumerate}
+    \item \textbf{Event Handling:} Captures and processes input events (key presses or touch).
+    \item \textbf{Game Logic Update:} Updates player position, checks for collisions, item collection, and game state changes.
+    \item \textbf{Rendering:} Renders all game elements (maze, player, items) to the display surface at each frame.
+    \item \textbf{Database Logging:} On game completion, score and time are logged into the MySQL database.
+\end{enumerate}
+
+\textbf{Frame Rate:} 30–60 FPS for smooth gameplay using Pygame’s clock module.
+
+\subsection{Maze Generation Algorithm}
+
+Mazes are generated using a \textbf{Depth-First Search (DFS)} based recursive backtracking algorithm:
+\begin{itemize}
+    \item Represent maze as a 2D grid.
+    \item Each cell has walls; recursive algorithm removes walls between adjacent unvisited cells.
+    \item Ensures one unique path between any two points (perfect maze).
+\end{itemize}
+
+\subsection{Database Schema (MySQL)}
+
+\textbf{Table:} \texttt{player\_scores}
+
+\begin{itemize}
+    \item \texttt{id} – INT, PRIMARY KEY, AUTO\_INCREMENT
+    \item \texttt{name} – VARCHAR(100)
+    \item \texttt{score} – INT
+    \item \texttt{time\_taken} – FLOAT (in seconds)
+    \item \texttt{date\_played} – DATETIME
+\end{itemize}
+
+\textbf{Query Example:}
+\begin{verbatim}
+INSERT INTO player_scores (name, score, time_taken, date_played) 
+VALUES ('Player1', 500, 65.3, NOW());
+\end{verbatim}
+
+\subsection{Error Handling and Logging}
+
+Robust exception handling is used for:
+\begin{itemize}
+    \item Database connection errors.
+    \item File I/O for saving user settings.
+    \item Input validation.
+\end{itemize}
+
+Basic logging of events and errors is implemented using Python’s \texttt{logging} module.
+
+\section{Hardware and Software Requirements}
+
+\subsection{Hardware Requirements}
+
+\begin{itemize}
+    \item \textbf{Processor:} Dual Core 1.6 GHz or higher
+    \item \textbf{RAM:} 1 GB minimum
+    \item \textbf{Storage:} 1 GB disk space
+    \item \textbf{Input Devices:} Keyboard / Touchscreen
+    \item \textbf{Display:} 1024x768 resolution minimum
+\end{itemize}
+
+\subsection{Software Requirements}
+
+\begin{itemize}
+    \item \textbf{Python:} Version 3.8 or above
+    \item \textbf{Pygame:} Version 2.1+
+    \item \textbf{Database:} MySQL Server 8.0 or equivalent
+    \item \textbf{IDE:} IDLE / VS Code / PyCharm
+    \item \textbf{Operating System:} Windows, Linux, or MacOS
+\end{itemize}
+
+\section{Key Features}
+
+\subsection{Player Movement}
+\begin{itemize}
+    \item Arrow key or touch-based navigation.
+    \item Tile-based movement with collision detection.
+\end{itemize}
+
+\subsection{Maze Generation}
+\begin{itemize}
+    \item \textbf{Static Levels:} Pre-designed for consistency.
+    \item \textbf{Random Generation:} Unique maze every session using DFS or Prim’s.
+\end{itemize}
+
+\subsection{Timer and Scoring}
+\begin{itemize}
+    \item Time-based challenge.
+    \item Optional scoring for items collected.
+\end{itemize}
+
+\subsection{Collectibles and Obstacles}
+\begin{itemize}
+    \item Coins, keys, traps, and enemies.
+    \item Basic enemy patrol logic.
+\end{itemize}
+
+\subsection{Custom Themes}
+\begin{itemize}
+    \item Jungle, space, dungeon visuals and sounds.
+\end{itemize}
+
+\section{Future Enhancements}
+
+\begin{itemize}
+    \item AI pathfinding for enemies.
+    \item Online leaderboard via cloud DB.
+    \item Level editor for custom mazes.
+\end{itemize}
+
+\section{Source Code}
+
+\subsection{maze\_game.py}
+
+\lstset{style=pythonstyle}
+\begin{lstlisting}
+import pygame
+import random
+import time
+import sys
+import math
+from database import Database
+from maze_generator import MazeGenerator
+from title_screen import TitleScreen, THEMES
+from particle_effects import (
+    ParticleSystem,
+    AnimationManager,
+    PulseAnimation,
+    FloatAnimation,
+)
+
+pygame.init()
+
+SCREEN_WIDTH = 1920
+SCREEN_HEIGHT = 1080
+HUD_HEIGHT = 45
+CELL_SIZE = 24
+MAZE_WIDTH = 80
+MAZE_HEIGHT = 43
+MAZE_OFFSET_Y = HUD_HEIGHT
+FPS = 60
+
+BLACK = (0, 0, 0)
+WHITE = (255, 255, 255)
+BLUE = (0, 100, 255)
+GREEN = (0, 255, 0)
+RED = (255, 0, 0)
+YELLOW = (255, 255, 0)
+GRAY = (128, 128, 128)
+DARK_GRAY = (64, 64, 64)
+LIGHT_BLUE = (173, 216, 230)
+GOLD = (255, 215, 0)
+PURPLE = (147, 51, 234)
+CYAN = (0, 255, 255)
+ORANGE = (255, 165, 0)
+
+
+class Player:
+    def __init__(self, x, y, theme="classic"):
+        self.x = x
+        self.y = y
+        self.size = CELL_SIZE - 4
+        self.theme = theme
+        self.color = THEMES[theme]["player"]
+        self.coins_collected = 0
+        self.last_x = x
+        self.last_y = y
+
+    def move(self, dx, dy, maze):
+        new_x = self.x + dx
+        new_y = self.y + dy
+        if 0 <= new_x < MAZE_WIDTH and 0 <= new_y < MAZE_HEIGHT:
+            if maze[new_y][new_x] != 1:
+                self.last_x = self.x
+                self.last_y = self.y
+                self.x = new_x
+                self.y = new_y
+                return True
+        return False
+
+    def draw(self, screen):
+        center_x = self.x * CELL_SIZE + CELL_SIZE // 2
+        center_y = self.y * CELL_SIZE + CELL_SIZE // 2 + MAZE_OFFSET_Y
+        radius = self.size // 2
+
+        glow_layers = [
+            (radius * 3, 30),
+            (radius * 2.5, 50),
+            (radius * 2, 70),
+            (radius * 1.5, 100),
+        ]
+
+        for glow_radius, alpha in glow_layers:
+            glow_surface = pygame.Surface(
+                (int(glow_radius * 2), int(glow_radius * 2)), pygame.SRCALPHA
+            )
+            glow_color = (*self.color[:3], alpha)
+            pygame.draw.circle(
+                glow_surface,
+                glow_color,
+                (int(glow_radius), int(glow_radius)),
+                int(glow_radius),
+            )
+            screen.blit(
+                glow_surface,
+                (int(center_x - glow_radius), int(center_y - glow_radius)),
+                special_flags=pygame.BLEND_ALPHA_SDL2,
+            )
+
+        pygame.draw.circle(screen, self.color, (center_x, center_y), radius)
+        bright_color = tuple(min(255, c + 100) for c in self.color[:3])
+        pygame.draw.circle(screen, bright_color, (center_x, center_y), radius // 2)
+
+
+class Coin:
+    def __init__(self, x, y, theme="classic"):
+        self.x = x
+        self.y = y
+        self.collected = False
+        self.size = 8
+        self.theme = theme
+        self.color = THEMES[theme]["coin"]
+        self.pulse_offset = random.uniform(0, 6.28)
+        self.collect_animation_progress = 0
+        self.is_collecting = False
+
+    def update(self, delta_time):
+        if self.is_collecting:
+            self.collect_animation_progress += delta_time * 5
+            if self.collect_animation_progress >= 1.0:
+                self.collected = True
+
+    def draw(self, screen, elapsed_time):
+        if self.collected:
+            return
+
+        center_x = self.x * CELL_SIZE + CELL_SIZE // 2
+        center_y = self.y * CELL_SIZE + CELL_SIZE // 2 + MAZE_OFFSET_Y
+
+        if self.is_collecting:
+            progress = self.collect_animation_progress
+            scale = 1.0 + progress * 3
+            alpha = int(255 * (1.0 - progress))
+
+            for i in range(3):
+                ring_progress = min(1.0, progress * 1.5 - i * 0.2)
+                if ring_progress > 0:
+                    ring_radius = int(self.size * scale * (1 + ring_progress * 2))
+                    ring_alpha = int(alpha * (1.0 - ring_progress))
+                    ring_surface = pygame.Surface(
+                        (ring_radius * 2, ring_radius * 2), pygame.SRCALPHA
+                    )
+                    ring_color = (*GOLD[:3], ring_alpha)
+                    pygame.draw.circle(
+                        ring_surface, ring_color, (ring_radius, ring_radius), ring_radius, 3
+                    )
+                    screen.blit(
+                        ring_surface,
+                        (center_x - ring_radius, center_y - ring_radius),
+                        special_flags=pygame.BLEND_ALPHA_SDL2,
+                    )
+
+            coin_radius = int(self.size * scale / 2)
+            coin_surface = pygame.Surface(
+                (coin_radius * 2, coin_radius * 2), pygame.SRCALPHA
+            )
+            coin_color = (*self.color[:3], alpha)
+            pygame.draw.circle(coin_surface, coin_color, (coin_radius, coin_radius), coin_radius)
+            screen.blit(
+                coin_surface,
+                (center_x - coin_radius, center_y - coin_radius),
+                special_flags=pygame.BLEND_ALPHA_SDL2,
+            )
+
+            center_radius = int(coin_radius / 2)
+            if center_radius > 0:
+                center_surface = pygame.Surface(
+                    (center_radius * 2, center_radius * 2), pygame.SRCALPHA
+                )
+                center_color = (*YELLOW[:3], alpha)
+                pygame.draw.circle(
+                    center_surface, center_color, (center_radius, center_radius), center_radius
+                )
+                screen.blit(
+                    center_surface,
+                    (center_x - center_radius, center_y - center_radius),
+                    special_flags=pygame.BLEND_ALPHA_SDL2,
+                )
+        else:
+            pulse = math.sin(elapsed_time * 3 + self.pulse_offset) * 0.3 + 0.7
+
+            glow_layers = [
+                (self.size * 2, int(40 * pulse)),
+                (self.size * 1.5, int(60 * pulse)),
+                (self.size * 1.2, int(80 * pulse)),
+            ]
+
+            for glow_radius, alpha in glow_layers:
+                glow_surface = pygame.Surface(
+                    (int(glow_radius * 2), int(glow_radius * 2)), pygame.SRCALPHA
+                )
+                glow_color = (*self.color[:3], alpha)
+                pygame.draw.circle(
+                    glow_surface,
+                    glow_color,
+                    (int(glow_radius), int(glow_radius)),
+                    int(glow_radius),
+                )
+                screen.blit(
+                    glow_surface,
+                    (int(center_x - glow_radius), int(center_y - glow_radius)),
+                    special_flags=pygame.BLEND_ALPHA_SDL2,
+                )
+
+            coin_radius = int(self.size * pulse / 2)
+            pygame.draw.circle(screen, BLACK, (center_x, center_y), coin_radius + 2)
+            pygame.draw.circle(screen, self.color, (center_x, center_y), coin_radius)
+            center_radius = int(coin_radius / 2)
+            pygame.draw.circle(screen, YELLOW, (center_x, center_y), center_radius)
+
+            if random.random() < 0.05:
+                sparkle_offset = random.randint(-coin_radius, coin_radius)
+                sparkle_x = center_x + sparkle_offset
+                sparkle_y = center_y + random.randint(-coin_radius, coin_radius)
+                pygame.draw.circle(screen, WHITE, (sparkle_x, sparkle_y), 1)
+
+
+class Game:
+    def __init__(self):
+        self.screen = pygame.display.set_mode(
+            (SCREEN_WIDTH, SCREEN_HEIGHT), pygame.FULLSCREEN
+        )
+        pygame.display.set_caption("Maze Game - AISSCE Project")
+        self.clock = pygame.time.Clock()
+        self.font = pygame.font.Font(None, 72)
+        self.medium_font = pygame.font.Font(None, 48)
+        self.small_font = pygame.font.Font(None, 32)
+        self.tiny_font = pygame.font.Font(None, 24)
+        self.db = Database()
+        self.title_screen = TitleScreen(SCREEN_WIDTH, SCREEN_HEIGHT)
+        self.game_state = "title"
+        self.selected_theme = "classic"
+        self.particle_system = ParticleSystem()
+        self.animation_manager = AnimationManager()
+        self.maze = None
+        self.player = None
+        self.coins = []
+        self.running = True
+        self.game_won = False
+
+    def reset_game(self):
+        self.maze_gen = MazeGenerator(MAZE_WIDTH, MAZE_HEIGHT)
+        self.maze = self.maze_gen.generate()
+        self.player = Player(1, 1, self.selected_theme)
+        self.goal_x = MAZE_WIDTH - 2
+        self.goal_y = MAZE_HEIGHT - 2
+        self.coins = []
+        self.place_coins(50)
+        self.particle_system.clear()
+        self.animation_manager.clear()
+        self.animation_manager.add_animation("goal_pulse", PulseAnimation(2.0, 0.9, 1.1))
+        self.game_won = False
+        self.start_time = time.time()
+        self.player_name = ""
+        self.entering_name = False
+        self.game_state = "playing"
+
+    def place_coins(self, num_coins):
+        placed = 0
+        attempts = 0
+        max_attempts = 1000
+        while placed < num_coins and attempts < max_attempts:
+            x = random.randint(1, MAZE_WIDTH - 2)
+            y = random.randint(1, MAZE_HEIGHT - 2)
+            if (
+                self.maze
+                and self.player
+                and self.maze[y][x] == 0
+                and (x, y) != (self.player.x, self.player.y)
+                and (x, y) != (self.goal_x, self.goal_y)
+            ):
+                if not any(coin.x == x and coin.y == y for coin in self.coins):
+                    self.coins.append(Coin(x, y, self.selected_theme))
+                    placed += 1
+            attempts += 1
+
+    def check_coin_collection(self):
+        if not self.player:
+            return
+        for coin in self.coins:
+            if (
+                not coin.collected
+                and not coin.is_collecting
+                and coin.x == self.player.x
+                and coin.y == self.player.y
+            ):
+                coin.is_collecting = True
+                self.player.coins_collected += 1
+                coin_screen_x = coin.x * CELL_SIZE + CELL_SIZE // 2
+                coin_screen_y = coin.y * CELL_SIZE + CELL_SIZE // 2 + MAZE_OFFSET_Y
+                self.particle_system.create_coin_collect(
+                    coin_screen_x, coin_screen_y, GOLD, coin.color
+                )
+                self.particle_system.create_explosion(coin_screen_x, coin_screen_y, GOLD, 30)
+
+    def check_win_condition(self):
+        if not self.player:
+            return False
+        if self.player.x == self.goal_x and self.player.y == self.goal_y:
+            self.game_won = True
+            self.end_time = time.time()
+            self.time_taken = self.end_time - self.start_time
+            self.entering_name = True
+            return True
+        return False
+
+    def draw_maze(self):
+        if not self.maze:
+            return
+        theme = THEMES[self.selected_theme]
+        for y in range(MAZE_HEIGHT):
+            for x in range(MAZE_WIDTH):
+                rect = pygame.Rect(
+                    x * CELL_SIZE, y * CELL_SIZE + MAZE_OFFSET_Y, CELL_SIZE, CELL_SIZE
+                )
+                if self.maze[y][x] == 1:
+                    pygame.draw.rect(self.screen, theme["wall"], rect)
+                    pygame.draw.rect(self.screen, theme["bg"], rect, 1)
+                else:
+                    pygame.draw.rect(self.screen, theme["path"], rect)
+                    pygame.draw.rect(self.screen, GRAY, rect, 1)
+
+        goal_pulse = self.animation_manager.get_animation("goal_pulse")
+        if goal_pulse:
+            scale = goal_pulse.get_scale()
+            goal_size = int(CELL_SIZE * scale)
+            goal_offset = (CELL_SIZE - goal_size) // 2
+            goal_center_x = self.goal_x * CELL_SIZE + CELL_SIZE // 2
+            goal_center_y = self.goal_y * CELL_SIZE + CELL_SIZE // 2 + MAZE_OFFSET_Y
+            glow_radius = int(CELL_SIZE * scale * 1.5)
+            glow_surface = pygame.Surface((glow_radius * 2, glow_radius * 2), pygame.SRCALPHA)
+            glow_color = (*theme["goal"][:3], 60)
+            pygame.draw.circle(glow_surface, glow_color, (glow_radius, glow_radius), glow_radius)
+            self.screen.blit(
+                glow_surface,
+                (goal_center_x - glow_radius, goal_center_y - glow_radius),
+                special_flags=pygame.BLEND_ALPHA_SDL2,
+            )
+            goal_rect = pygame.Rect(
+                self.goal_x * CELL_SIZE + goal_offset,
+                self.goal_y * CELL_SIZE + goal_offset + MAZE_OFFSET_Y,
+                goal_size,
+                goal_size,
+            )
+            pygame.draw.rect(self.screen, theme["goal"], goal_rect)
+            bright_color = tuple(min(255, c + 100) for c in theme["goal"][:3])
+            pygame.draw.circle(
+                self.screen, bright_color, (goal_center_x, goal_center_y), goal_size // 4
+            )
+            self.particle_system.create_goal_pulse(goal_center_x, goal_center_y, theme["goal"])
+        else:
+            goal_rect = pygame.Rect(
+                self.goal_x * CELL_SIZE,
+                self.goal_y * CELL_SIZE + MAZE_OFFSET_Y,
+                CELL_SIZE,
+                CELL_SIZE,
+            )
+            pygame.draw.rect(self.screen, theme["goal"], goal_rect)
+
+    def draw_hud(self):
+        if not self.player:
+            return
+        if not self.game_won:
+            elapsed_time = time.time() - self.start_time
+        else:
+            elapsed_time = self.time_taken
+        hud_surface = pygame.Surface((SCREEN_WIDTH, HUD_HEIGHT), pygame.SRCALPHA)
+        hud_surface.fill((0, 0, 0, 200))
+        self.screen.blit(hud_surface, (0, 0))
+        time_text = self.small_font.render(f"Time: {elapsed_time:.1f}s", True, WHITE)
+        self.screen.blit(time_text, (10, 8))
+        coins_text = self.small_font.render(
+            f"Coins: {self.player.coins_collected}/{len(self.coins)}", True, GOLD
+        )
+        self.screen.blit(coins_text, (250, 8))
+        score = self.player.coins_collected * 100
+        score_text = self.small_font.render(f"Score: {score}", True, CYAN)
+        self.screen.blit(score_text, (500, 8))
+        theme_text = self.tiny_font.render(
+            f"Theme: {self.selected_theme.title()}", True, LIGHT_BLUE
+        )
+        self.screen.blit(theme_text, (750, 12))
+
+    def draw_win_screen(self):
+        if not self.player:
+            return
+        overlay = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
+        overlay.set_alpha(200)
+        overlay.fill(BLACK)
+        self.screen.blit(overlay, (0, 0))
+        win_text = self.font.render("CONGRATULATIONS!", True, GOLD)
+        win_rect = win_text.get_rect(center=(SCREEN_WIDTH // 2, 150))
+        self.screen.blit(win_text, win_rect)
+        time_text = self.small_font.render(f"Time: {self.time_taken:.2f} seconds", True, WHITE)
+        time_rect = time_text.get_rect(center=(SCREEN_WIDTH // 2, 220))
+        self.screen.blit(time_text, time_rect)
+        score = self.player.coins_collected * 100
+        score_text = self.small_font.render(f"Score: {score}", True, WHITE)
+        score_rect = score_text.get_rect(center=(SCREEN_WIDTH // 2, 260))
+        self.screen.blit(score_text, score_rect)
+        coins_text = self.small_font.render(
+            f"Coins Collected: {self.player.coins_collected}/{len(self.coins)}", True, WHITE
+        )
+        coins_rect = coins_text.get_rect(center=(SCREEN_WIDTH // 2, 300))
+        self.screen.blit(coins_text, coins_rect)
+
+        if self.entering_name:
+            name_prompt = self.small_font.render("Enter your name:", True, LIGHT_BLUE)
+            name_rect = name_prompt.get_rect(center=(SCREEN_WIDTH // 2, 360))
+            self.screen.blit(name_prompt, name_rect)
+            name_display = self.font.render(self.player_name + "_", True, YELLOW)
+            name_display_rect = name_display.get_rect(center=(SCREEN_WIDTH // 2, 400))
+            self.screen.blit(name_display, name_display_rect)
+            instruction = self.small_font.render("Press ENTER to save | ESC to skip", True, GRAY)
+            instruction_rect = instruction.get_rect(center=(SCREEN_WIDTH // 2, 450))
+            self.screen.blit(instruction, instruction_rect)
+        else:
+            restart_text = self.small_font.render(
+                "Press R to play again | ESC to quit", True, LIGHT_BLUE
+            )
+            restart_rect = restart_text.get_rect(center=(SCREEN_WIDTH // 2, 380))
+            self.screen.blit(restart_text, restart_rect)
+
+    def handle_events(self):
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                self.running = False
+            elif event.type == pygame.KEYDOWN:
+                if self.game_state == "title":
+                    action = self.title_screen.handle_input(event)
+                    if action == "start_game":
+                        self.reset_game()
+                    elif action == "exit":
+                        self.running = False
+                    elif action and action.startswith("theme_changed:"):
+                        self.selected_theme = action.split(":")[1]
+                elif self.game_state == "playing":
+                    if self.game_won and self.entering_name:
+                        if event.key == pygame.K_RETURN:
+                            if self.player and self.player_name.strip():
+                                score = self.player.coins_collected * 100
+                                self.db.save_score(
+                                    self.player_name, score, self.time_taken
+                                )
+                            self.entering_name = False
+                        elif event.key == pygame.K_ESCAPE:
+                            self.entering_name = False
+                        elif event.key == pygame.K_BACKSPACE:
+                            self.player_name = self.player_name[:-1]
+                        else:
+                            if len(self.player_name) < 20 and event.unicode.isprintable():
+                                self.player_name += event.unicode
+                    elif self.game_won:
+                        if event.key == pygame.K_r:
+                            self.reset_game()
+                        elif event.key == pygame.K_ESCAPE:
+                            self.game_state = "title"
+                    else:
+                        if self.player:
+                            moved = False
+                            if event.key == pygame.K_UP or event.key == pygame.K_w:
+                                moved = self.player.move(0, -1, self.maze)
+                            elif event.key == pygame.K_DOWN or event.key == pygame.K_s:
+                                moved = self.player.move(0, 1, self.maze)
+                            elif event.key == pygame.K_LEFT or event.key == pygame.K_a:
+                                moved = self.player.move(-1, 0, self.maze)
+                            elif event.key == pygame.K_RIGHT or event.key == pygame.K_d:
+                                moved = self.player.move(1, 0, self.maze)
+                            elif event.key == pygame.K_ESCAPE or event.key == pygame.K_q:
+                                self.game_state = "title"
+                            elif event.key == pygame.K_F11:
+                                pygame.display.toggle_fullscreen()
+                            if moved:
+                                player_x = self.player.x * CELL_SIZE + CELL_SIZE // 2
+                                player_y = self.player.y * CELL_SIZE + CELL_SIZE // 2 + MAZE_OFFSET_Y
+                                self.particle_system.create_trail(
+                                    player_x, player_y, self.player.color
+                                )
+
+    def update(self):
+        delta_time = self.clock.get_time() / 1000.0
+        if self.game_state == "title":
+            self.title_screen.update(delta_time)
+        elif self.game_state == "playing" and not self.game_won:
+            self.check_coin_collection()
+            self.check_win_condition()
+            for coin in self.coins:
+                coin.update(delta_time)
+        self.particle_system.update(delta_time)
+        self.animation_manager.update(delta_time)
+
+    def draw(self):
+        self.screen.fill(BLACK)
+        if self.game_state == "title":
+            self.title_screen.draw(self.screen)
+        elif self.game_state == "playing":
+            self.draw_maze()
+            self.particle_system.draw(self.screen)
+            elapsed_time = time.time() - self.start_time if hasattr(self, "start_time") else 0
+            for coin in self.coins:
+                coin.draw(self.screen, elapsed_time)
+            if self.player:
+                self.player.draw(self.screen)
+            if self.game_won:
+                self.draw_win_screen()
+            self.draw_hud()
+        pygame.display.flip()
+
+    def run(self):
+        while self.running:
+            self.handle_events()
+            self.update()
+            self.draw()
+            self.clock.tick(FPS)
+        self.db.close()
+        pygame.quit()
+        sys.exit()
+
+
+def main():
+    game = Game()
+    game.run()
+
+
+if __name__ == "__main__":
+    main()
+\end{lstlisting}
+
+\subsection{maze\_generator.py}
+
+\begin{lstlisting}
+
+import random
+
+class MazeGenerator:
+    
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+        self.maze = [[1 for _ in range(width)] for _ in range(height)]
+        
+    def generate(self):
+        self._carve_passages(1, 1)
+        
+        self.maze[1][1] = 0
+        self.maze[self.height - 2][self.width - 2] = 0
+        
+        return self.maze
+    
+    def _carve_passages(self, x, y):
+        directions = [(2, 0), (0, 2), (-2, 0), (0, -2)]
+        random.shuffle(directions)
+        
+        self.maze[y][x] = 0
+        
+        for dx, dy in directions:
+            nx, ny = x + dx, y + dy
+            
+            if (0 < nx < self.width - 1 and 
+                0 < ny < self.height - 1 and 
+                self.maze[ny][nx] == 1):
+                
+                wall_x = x + dx // 2
+                wall_y = y + dy // 2
+                self.maze[wall_y][wall_x] = 0
+                
+                self._carve_passages(nx, ny)
+    
+    def print_maze(self):
+        for row in self.maze:
+            print(''.join(['#' if cell == 1 else ' ' for cell in row]))
+
+if __name__ == "__main__":
+    gen = MazeGenerator(21, 15)
+    maze = gen.generate()
+    gen.print_maze()
+\end{lstlisting}
+
+\subsection{database.py}
+
+\begin{lstlisting}
+
+import mysql.connector
+from mysql.connector import Error
+from datetime import datetime
+
+class Database:
+    
+    def __init__(self):
+        self.connection = None
+        self.cursor = None
+        self.connect()
+        
+    def connect(self):
+        try:
+            self.connection = mysql.connector.connect(
+                host='localhost',
+                user='root',
+                password='PASSWORD',
+                database='maze_game'
+            )
+            
+            if self.connection.is_connected():
+                self.cursor = self.connection.cursor()
+                print("Successfully connected to MySQL database")
+                self.create_table()
+                
+        except Error as e:
+            print(f"Error connecting to MySQL: {e}")
+            print("Game will continue without database functionality.")
+            self.connection = None
+            
+    def create_table(self):
+        if not self.connection:
+            return
+            
+        try:
+            create_table_query = """
+            CREATE TABLE IF NOT EXISTS player_scores (
+                id INT AUTO_INCREMENT PRIMARY KEY,
+                name VARCHAR(100) NOT NULL,
+                score INT NOT NULL,
+                time_taken FLOAT NOT NULL,
+                date_played DATETIME NOT NULL,
+                INDEX idx_score (score DESC),
+                INDEX idx_date (date_played DESC)
+            )
+            """
+            self.cursor.execute(create_table_query)
+            self.connection.commit()
+            print("Table 'player_scores' ready")
+            
+        except Error as e:
+            print(f"Error creating table: {e}")
+    
+    def save_score(self, name, score, time_taken):
+        if not self.connection:
+            print("No database connection. Score not saved.")
+            return False
+            
+        try:
+            insert_query = """
+            INSERT INTO player_scores (name, score, time_taken, date_played)
+            VALUES (%s, %s, %s, %s)
+            """
+            data = (name, score, time_taken, datetime.now())
+            
+            self.cursor.execute(insert_query, data)
+            self.connection.commit()
+            
+            print(f"Score saved successfully for {name}")
+            return True
+            
+        except Error as e:
+            print(f"Error saving score: {e}")
+            return False
+    
+    def get_high_scores(self, limit=10):
+        if not self.connection:
+            return []
+            
+        try:
+            query = """
+            SELECT name, score, time_taken, date_played
+            FROM player_scores
+            ORDER BY score DESC, time_taken ASC
+            LIMIT %s
+            """
+            self.cursor.execute(query, (limit,)) 
+            results = self.cursor.fetchall() 
+            
+            return results
+            
+        except Error as e:
+            print(f"Error retrieving high scores: {e}")
+            return []
+    
+    def get_player_history(self, name):
+        if not self.connection:
+            return []
+            
+        try:
+            query = """
+            SELECT score, time_taken, date_played
+            FROM player_scores
+            WHERE name = %s
+            ORDER BY date_played DESC
+            """
+            self.cursor.execute(query, (name,))
+            results = self.cursor.fetchall()
+            
+            return results
+            
+        except Error as e:
+            print(f"Error retrieving player history: {e}")
+            return []
+    
+    def close(self):
+        if self.connection and self.connection.is_connected():
+            self.cursor.close()
+            self.connection.close()
+            print("Database connection closed")
+
+if __name__ == "__main__":
+    db = Database()
+    
+    db.save_score("TestPlayer", 500, 65.3)
+    
+    high_scores = db.get_high_scores(5)
+    print("\nTop 5 High Scores:")
+    for i, (name, score, time_taken, date_played) in enumerate(high_scores, 1):
+        print(f"{i}. {name}: {score} points ({time_taken:.2f}s) - {date_played}")
+    
+    db.close()
+\end{lstlisting}
+
+\subsection{particle\_effects.py}
+
+\begin{lstlisting}
+import pygame
+import random
+import math
+
+class Particle:
+    def __init__(self, x, y, color, velocity_x=0.0, velocity_y=0.0, lifetime=1.0, size=3.0):
+        self.x = float(x)
+        self.y = float(y)
+        self.color = color
+        self.velocity_x = float(velocity_x)
+        self.velocity_y = float(velocity_y)
+        self.lifetime = float(lifetime)
+        self.max_lifetime = float(lifetime)
+        self.size = float(size)
+        self.alpha = 255
+        
+    def update(self, delta_time):
+        self.x += self.velocity_x * delta_time
+        self.y += self.velocity_y * delta_time
+        self.lifetime -= delta_time
+        self.alpha = int(255 * (self.lifetime / self.max_lifetime))
+        self.velocity_y += 200 * delta_time
+        return self.lifetime > 0
+    
+    def draw(self, screen):
+        if self.lifetime > 0 and self.size > 0:
+            color_with_alpha = (*self.color[:3], max(0, min(255, self.alpha)))
+            surface = pygame.Surface((int(self.size * 2), int(self.size * 2)), pygame.SRCALPHA)
+            pygame.draw.circle(surface, color_with_alpha, 
+                             (int(self.size), int(self.size)), int(self.size))
+            screen.blit(surface, (int(self.x - self.size), int(self.y - self.size)))
+
+
+class SparkParticle(Particle):
+    def __init__(self, x, y, color, angle, speed):
+        velocity_x = math.cos(angle) * speed
+        velocity_y = math.sin(angle) * speed
+        super().__init__(x, y, color, velocity_x, velocity_y, 
+                        lifetime=random.uniform(0.3, 0.8), 
+                        size=random.uniform(2, 4))
+        self.friction = 0.95
+        
+    def update(self, delta_time):
+        self.velocity_x *= self.friction
+        self.velocity_y *= self.friction
+        self.velocity_y += 150 * delta_time
+        self.x += self.velocity_x * delta_time
+        self.y += self.velocity_y * delta_time
+        self.lifetime -= delta_time
+        self.alpha = int(255 * (self.lifetime / self.max_lifetime))
+        self.size *= 0.98
+        return self.lifetime > 0 and self.size > 0.5
+
+
+class TrailParticle(Particle):
+    def __init__(self, x, y, color):
+        super().__init__(x, y, color, 0, 0, 
+                        lifetime=random.uniform(0.2, 0.5), 
+                        size=random.uniform(3, 6))
+        
+    def update(self, delta_time):
+        self.lifetime -= delta_time
+        self.alpha = int(255 * (self.lifetime / self.max_lifetime))
+        self.size *= 0.95
+        return self.lifetime > 0 and self.size > 0.5
+
+
+class CoinCollectionEffect:
+    def __init__(self, x, y, color, coin_color):
+        self.x = x
+        self.y = y
+        self.color = color
+        self.coin_color = coin_color
+        self.progress = 0
+        self.finished = False
+        self.coin_size = 8
+        
+    def update(self, delta_time):
+        self.progress += delta_time * 5
+        if self.progress >= 1.0:
+            self.finished = True
+        return not self.finished
+    
+    def draw(self, screen):
+        if self.finished:
+            return
+            
+        progress = self.progress
+        scale = 1.0 + progress * 3
+        alpha = int(255 * (1.0 - progress))
+        
+        for i in range(3):
+            ring_progress = min(1.0, progress * 1.5 - i * 0.2)
+            if ring_progress > 0:
+                ring_radius = int(self.coin_size * scale * (1 + ring_progress * 2))
+                ring_alpha = int(alpha * (1.0 - ring_progress))
+                ring_surface = pygame.Surface((ring_radius * 2, ring_radius * 2), pygame.SRCALPHA)
+                ring_color = (*self.color[:3], ring_alpha)
+                pygame.draw.circle(ring_surface, ring_color, 
+                                 (ring_radius, ring_radius), ring_radius, 3)
+                screen.blit(ring_surface, 
+                          (int(self.x - ring_radius), int(self.y - ring_radius)),
+                          special_flags=pygame.BLEND_ALPHA_SDL2)
+        
+        coin_radius = int(self.coin_size * scale / 2)
+        if coin_radius > 0:
+            coin_surface = pygame.Surface((coin_radius * 2, coin_radius * 2), pygame.SRCALPHA)
+            coin_color = (*self.coin_color[:3], alpha)
+            pygame.draw.circle(coin_surface, coin_color, 
+                             (coin_radius, coin_radius), coin_radius)
+            screen.blit(coin_surface, 
+                       (int(self.x - coin_radius), int(self.y - coin_radius)),
+                       special_flags=pygame.BLEND_ALPHA_SDL2)
+            
+            center_radius = int(coin_radius / 2)
+            if center_radius > 0:
+                center_surface = pygame.Surface((center_radius * 2, center_radius * 2), pygame.SRCALPHA)
+                center_color = (255, 255, 0, alpha)
+                pygame.draw.circle(center_surface, center_color, 
+                                 (center_radius, center_radius), center_radius)
+                screen.blit(center_surface, 
+                           (int(self.x - center_radius), int(self.y - center_radius)),
+                           special_flags=pygame.BLEND_ALPHA_SDL2)
+
+
+class ParticleSystem:
+    def __init__(self):
+        self.particles = []
+        self.coin_effects = []
+        
+    def add_particle(self, particle):
+        self.particles.append(particle)
+        
+    def create_explosion(self, x, y, color, count=20):
+        for _ in range(count):
+            angle = random.uniform(0, 2 * math.pi)
+            speed = random.uniform(100, 300)
+            self.particles.append(SparkParticle(x, y, color, angle, speed))
+            
+    def create_coin_collect(self, x, y, color, coin_color):
+        for _ in range(15):
+            angle = random.uniform(0, 2 * math.pi)
+            speed = random.uniform(50, 200)
+            self.particles.append(SparkParticle(x, y, color, angle, speed))
+        self.coin_effects.append(CoinCollectionEffect(x, y, color, coin_color))
+            
+    def create_trail(self, x, y, color):
+        if random.random() < 0.3:
+            offset_x = random.uniform(-5, 5)
+            offset_y = random.uniform(-5, 5)
+            self.particles.append(TrailParticle(x + offset_x, y + offset_y, color))
+            
+    def create_goal_pulse(self, x, y, color):
+        if random.random() < 0.1:
+            angle = random.uniform(0, 2 * math.pi)
+            distance = random.uniform(10, 30)
+            px = x + math.cos(angle) * distance
+            py = y + math.sin(angle) * distance
+            self.particles.append(Particle(px, py, color, 0, -50, 
+                                          lifetime=random.uniform(0.5, 1.0),
+                                          size=random.uniform(2, 5)))
+            
+    def update(self, delta_time):
+        self.particles = [p for p in self.particles if p.update(delta_time)]
+        self.coin_effects = [e for e in self.coin_effects if e.update(delta_time)]
+        
+    def draw(self, screen):
+        for particle in self.particles:
+            particle.draw(screen)
+        for effect in self.coin_effects:
+            effect.draw(screen)
+            
+    def clear(self):
+        self.particles.clear()
+        self.coin_effects.clear()
+
+
+class Animation:
+    def __init__(self, duration):
+        self.duration = duration
+        self.elapsed = 0
+        self.finished = False
+        
+    def update(self, delta_time):
+        self.elapsed += delta_time
+        if self.elapsed >= self.duration:
+            self.elapsed = self.duration
+            self.finished = True
+        return not self.finished
+    
+    def get_progress(self):
+        return min(1.0, self.elapsed / self.duration)
+    
+    def reset(self):
+        self.elapsed = 0
+        self.finished = False
+
+
+class FadeAnimation(Animation):
+    def __init__(self, duration, fade_in=True):
+        super().__init__(duration)
+        self.fade_in = fade_in
+        
+    def get_alpha(self):
+        progress = self.get_progress()
+        if self.fade_in:
+            return int(255 * progress)
+        else:
+            return int(255 * (1.0 - progress))
+
+
+class ScaleAnimation(Animation):
+    def __init__(self, duration, start_scale=0.0, end_scale=1.0):
+        super().__init__(duration)
+        self.start_scale = start_scale
+        self.end_scale = end_scale
+        
+    def get_scale(self):
+        progress = self.get_progress()
+        return self.start_scale + (self.end_scale - self.start_scale) * progress
+
+
+class PulseAnimation(Animation):
+    def __init__(self, duration, min_scale=0.8, max_scale=1.2):
+        super().__init__(duration)
+        self.min_scale = min_scale
+        self.max_scale = max_scale
+        
+    def update(self, delta_time):
+        self.elapsed += delta_time
+        if self.elapsed >= self.duration:
+            self.elapsed -= self.duration
+        return True
+        
+    def get_scale(self):
+        progress = self.get_progress()
+        sine_value = math.sin(progress * 2 * math.pi)
+        scale_range = self.max_scale - self.min_scale
+        return self.min_scale + (scale_range / 2) * (1 + sine_value)
+
+
+class ShakeAnimation(Animation):
+    def __init__(self, duration, intensity=10):
+        super().__init__(duration)
+        self.intensity = intensity
+        
+    def get_offset(self):
+        if self.finished:
+            return (0, 0)
+        current_intensity = self.intensity * (1.0 - self.get_progress())
+        offset_x = random.uniform(-current_intensity, current_intensity)
+        offset_y = random.uniform(-current_intensity, current_intensity)
+        return (int(offset_x), int(offset_y))
+
+
+class FloatAnimation(Animation):
+    def __init__(self, duration, amplitude=10):
+        super().__init__(duration)
+        self.amplitude = amplitude
+        
+    def update(self, delta_time):
+        self.elapsed += delta_time
+        if self.elapsed >= self.duration:
+            self.elapsed -= self.duration
+        return True
+        
+    def get_offset_y(self):
+        progress = self.get_progress()
+        return int(self.amplitude * math.sin(progress * 2 * math.pi))
+
+
+class AnimationManager:
+    def __init__(self):
+        self.animations = {}
+        
+    def add_animation(self, name, animation):
+        self.animations[name] = animation
+        
+    def get_animation(self, name):
+        return self.animations.get(name)
+        
+    def update(self, delta_time):
+        finished = []
+        for name, animation in self.animations.items():
+            if not animation.update(delta_time):
+                finished.append(name)
+        for name in finished:
+            if not isinstance(self.animations[name], (PulseAnimation, FloatAnimation)):
+                del self.animations[name]
+                
+    def clear(self):
+        self.animations.clear()
+\end{lstlisting}
+
+\subsection{title\_screen.py}
+
+\begin{lstlisting}
+import pygame
+import math
+
+BLACK = (0, 0, 0)
+WHITE = (255, 255, 255)
+GRAY = (128, 128, 128)
+GOLD = (255, 215, 0)
+
+THEMES = {
+    'classic': {
+        'wall': (64, 64, 64),
+        'path': WHITE,
+        'player': (0, 100, 255),
+        'goal': (0, 255, 0),
+        'coin': GOLD,
+        'bg': BLACK
+    },
+    'dungeon': {
+        'wall': (50, 40, 40),
+        'path': (120, 110, 100),
+        'player': (255, 0, 0),
+        'goal': GOLD,
+        'coin': (255, 255, 0),
+        'bg': (20, 15, 15)
+    },
+    'space': {
+        'wall': (10, 10, 30),
+        'path': (30, 30, 60),
+        'player': (0, 255, 255),
+        'goal': (0, 255, 0),
+        'coin': (255, 255, 0),
+        'bg': (5, 5, 15)
+    },
+    'jungle': {
+        'wall': (34, 139, 34),
+        'path': (144, 238, 144),
+        'player': (255, 165, 0),
+        'goal': (255, 0, 0),
+        'coin': GOLD,
+        'bg': (0, 100, 0)
+    }
+}
+
+class TitleScreen:
+    def __init__(self, screen_width, screen_height):
+        self.screen_width = screen_width
+        self.screen_height = screen_height
+        self.font = pygame.font.Font(None, 72)
+        self.medium_font = pygame.font.Font(None, 48)
+        self.small_font = pygame.font.Font(None, 32)
+        self.tiny_font = pygame.font.Font(None, 24)
+        self.selected_menu_item = 0
+        self.selected_theme = 'classic'
+        self.animation_time = 0
+        self.menu_items = ['Start Game', 'Options', 'Help', 'Settings', 'Exit']
+        self.settings_items = list(THEMES.keys())
+        self.state = 'main'
+    
+    def update(self, delta_time):
+        self.animation_time += delta_time
+    
+    def handle_input(self, event):
+        if event.type != pygame.KEYDOWN:
+            return None
+        if self.state == 'main':
+            if event.key == pygame.K_UP:
+                self.selected_menu_item = (self.selected_menu_item - 1) % len(self.menu_items)
+            elif event.key == pygame.K_DOWN:
+                self.selected_menu_item = (self.selected_menu_item + 1) % len(self.menu_items)
+            elif event.key == pygame.K_RETURN:
+                if self.selected_menu_item == 0:
+                    return 'start_game'
+                elif self.selected_menu_item == 1:
+                    self.state = 'options'
+                elif self.selected_menu_item == 2:
+                    self.state = 'help'
+                elif self.selected_menu_item == 3:
+                    self.state = 'settings'
+                elif self.selected_menu_item == 4:
+                    return 'exit'
+        elif self.state == 'settings':
+            if event.key == pygame.K_UP or event.key == pygame.K_LEFT:
+                current_idx = self.settings_items.index(self.selected_theme)
+                self.selected_theme = self.settings_items[(current_idx - 1) % len(self.settings_items)]
+                return f'theme_changed:{self.selected_theme}'
+            elif event.key == pygame.K_DOWN or event.key == pygame.K_RIGHT:
+                current_idx = self.settings_items.index(self.selected_theme)
+                self.selected_theme = self.settings_items[(current_idx + 1) % len(self.settings_items)]
+                return f'theme_changed:{self.selected_theme}'
+            elif event.key == pygame.K_ESCAPE:
+                self.state = 'main'
+        elif self.state in ['options', 'help']:
+            if event.key == pygame.K_ESCAPE:
+                self.state = 'main'
+        return None
+    
+    def draw(self, screen):
+        if self.state == 'main':
+            self._draw_main_menu(screen)
+        elif self.state == 'settings':
+            self._draw_settings(screen)
+        elif self.state == 'help':
+            self._draw_help(screen)
+        elif self.state == 'options':
+            self._draw_options(screen)
+    
+    def _draw_main_menu(self, screen):
+        theme = THEMES[self.selected_theme]
+        screen.fill(theme['bg'])
+        wave_offset = math.sin(self.animation_time * 2) * 20
+        pulse = abs(math.sin(self.animation_time * 3)) * 0.3 + 0.7
+        title_text = self.font.render("MAZE GAME", True, theme['goal'])
+        title_rect = title_text.get_rect(center=(self.screen_width // 2, 200 + wave_offset))
+        screen.blit(title_text, title_rect)
+        subtitle_text = self.small_font.render("AISSCE Computer Science Project", True, theme['player'])
+        subtitle_rect = subtitle_text.get_rect(center=(self.screen_width // 2, 280))
+        screen.blit(subtitle_text, subtitle_rect)
+        for i, item in enumerate(self.menu_items):
+            color = theme['coin'] if i == self.selected_menu_item else GRAY
+            if i == self.selected_menu_item:
+                scale = pulse
+                font_size = int(48 * scale)
+                item_font = pygame.font.Font(None, font_size)
+            else:
+                item_font = self.medium_font
+            item_text = item_font.render(item, True, color)
+            item_rect = item_text.get_rect(center=(self.screen_width // 2, 450 + i * 80))
+            screen.blit(item_text, item_rect)
+            if i == self.selected_menu_item:
+                arrow_left = self.medium_font.render(">", True, color)
+                arrow_right = self.medium_font.render("<", True, color)
+                screen.blit(arrow_left, (item_rect.left - 60, item_rect.top))
+                screen.blit(arrow_right, (item_rect.right + 30, item_rect.top))
+        instructions = self.tiny_font.render("Use Arrow Keys to Navigate | Enter to Select", True, GRAY)
+        inst_rect = instructions.get_rect(center=(self.screen_width // 2, self.screen_height - 50))
+        screen.blit(instructions, inst_rect)
+    
+    def _draw_settings(self, screen):
+        theme = THEMES[self.selected_theme]
+        screen.fill(theme['bg'])
+        title_text = self.font.render("SETTINGS - THEMES", True, theme['player'])
+        title_rect = title_text.get_rect(center=(self.screen_width // 2, 150))
+        screen.blit(title_text, title_rect)
+        for i, theme_name in enumerate(self.settings_items):
+            theme_colors = THEMES[theme_name]
+            color = theme_colors['coin'] if theme_name == self.selected_theme else GRAY
+            if theme_name == self.selected_theme:
+                scale = abs(math.sin(self.animation_time * 3)) * 0.2 + 0.8
+                font_size = int(52 * scale)
+                item_font = pygame.font.Font(None, font_size)
+            else:
+                item_font = self.medium_font
+            item_text = item_font.render(theme_name.upper(), True, color)
+            item_rect = item_text.get_rect(center=(self.screen_width // 2, 350 + i * 100))
+            screen.blit(item_text, item_rect)
+            preview_rect = pygame.Rect(item_rect.right + 50, item_rect.top, 100, 50)
+            pygame.draw.rect(screen, theme_colors['wall'], preview_rect)
+            pygame.draw.rect(screen, theme_colors['player'], preview_rect.inflate(-20, -20))
+            pygame.draw.circle(screen, theme_colors['coin'], preview_rect.center, 8)
+            if theme_name == self.selected_theme:
+                arrow_left = self.medium_font.render(">", True, color)
+                arrow_right = self.medium_font.render("<", True, color)
+                screen.blit(arrow_left, (item_rect.left - 60, item_rect.top))
+                screen.blit(arrow_right, (preview_rect.right + 20, item_rect.top))
+        back_text = self.small_font.render("Press ESC to Go Back", True, GRAY)
+        back_rect = back_text.get_rect(center=(self.screen_width // 2, self.screen_height - 100))
+        screen.blit(back_text, back_rect)
+    
+    def _draw_help(self, screen):
+        theme = THEMES[self.selected_theme]
+        screen.fill(theme['bg'])
+        title_text = self.font.render("HELP", True, theme['player'])
+        title_rect = title_text.get_rect(center=(self.screen_width // 2, 100))
+        screen.blit(title_text, title_rect)
+        help_lines = [
+            "OBJECTIVE:",
+            "Navigate from start (blue) to GOAL (green)",
+            "Collect golden coins for bonus points!",
+            "",
+            "CONTROLS:",
+            "Arrow Keys or W/A/S/D - Move player",
+            "ESC - Pause/Return to menu",
+            "",
+            "SCORING:",
+            "Each coin = 100 points",
+            "Faster completion = Better ranking!",
+            "",
+            "TIPS:",
+            "Remember your path to avoid dead ends",
+            "Collect all coins for maximum score",
+        ]
+        y_offset = 250
+        for line in help_lines:
+            if line == "":
+                y_offset += 20
+                continue
+            if line.endswith(":"):
+                color = theme['coin']
+                font = self.medium_font
+            else:
+                color = WHITE
+                font = self.small_font
+            text = font.render(line, True, color)
+            text_rect = text.get_rect(center=(self.screen_width // 2, y_offset))
+            screen.blit(text, text_rect)
+            y_offset += 40
+        back_text = self.small_font.render("Press ESC to Go Back", True, GRAY)
+        back_rect = back_text.get_rect(center=(self.screen_width // 2, self.screen_height - 100))
+        screen.blit(back_text, back_rect)
+    
+    def _draw_options(self, screen):
+        theme = THEMES[self.selected_theme]
+        screen.fill(theme['bg'])
+        title_text = self.font.render("OPTIONS", True, theme['player'])
+        title_rect = title_text.get_rect(center=(self.screen_width // 2, 200))
+        screen.blit(title_text, title_rect)
+        info_lines = [
+            f"Current Theme: {self.selected_theme.upper()}",
+            f"Screen Size: {self.screen_width}x{self.screen_height}",
+            f"Maze Size: 80x43",
+            f"FPS: 60",
+        ]
+        y_offset = 400
+        for line in info_lines:
+            text = self.medium_font.render(line, True, theme['coin'])
+            text_rect = text.get_rect(center=(self.screen_width // 2, y_offset))
+            screen.blit(text, text_rect)
+            y_offset += 80
+        back_text = self.small_font.render("Press ESC to Go Back", True, GRAY)
+        back_rect = back_text.get_rect(center=(self.screen_width // 2, self.screen_height - 100))
+        screen.blit(back_text, back_rect)
+    
+    def get_theme(self):
+        return self.selected_theme
+    
+    def set_theme(self, theme_name):
+        if theme_name in THEMES:
+            self.selected_theme = theme_name
+\end{lstlisting}
+
+\subsection{launcher.py}
+
+\begin{lstlisting}
+#!/usr/bin/env python3
+
+
+import sys
+import os
+
+def clear_screen():
+    os.system('clear' if os.name != 'nt' else 'cls')
+
+def print_header():
+    print("=" * 60)
+    print(" " * 15 + "MAZE GAME - AISSCE Project")
+    print(" " * 10 + "DPS Ruby Park - Computer Science")
+    print("=" * 60)
+
+def print_menu():
+    print("\nMAIN MENU:")
+    print("  1. Start Game")
+    print("  2. Run System Test")
+    print("  3. Test Maze Generator")
+    print("  4. View High Scores")
+    print("  5. Help / Instructions")
+    print("  6. Exit")
+    print()
+
+def start_game():
+    print("\nStarting Maze Game...")
+    print("Close the game window to return to this menu.\n")
+    try:
+        import maze_game
+        maze_game.main()
+    except Exception as e:
+        print(f"\nError starting game: {e}")
+        input("\nPress Enter to continue...")
+
+def run_system_test():
+    print("\nRunning system tests...\n")
+    try:
+        import test_setup
+        test_setup.run_all_tests()
+    except Exception as e:
+        print(f"\nError running tests: {e}")
+    input("\nPress Enter to continue...")
+
+def test_maze_gen():
+    print("\nMaze Generator Test")
+    print("=" * 40)
+    try:
+        from maze_generator import MazeGenerator
+        
+        print("\nGenerating 21x15 maze...\n")
+        gen = MazeGenerator(21, 15)
+        maze = gen.generate()
+        
+        for row in maze:
+            print(''.join(['*' if cell == 1 else ' ' for cell in row]))
+        
+        print(f"\nMaze dimensions: {len(maze[0])} x {len(maze)}")
+        print("Legend: * = Wall, ' ' = Path")
+        
+    except Exception as e:
+        print(f"\nError: {e}")
+    
+    input("\nPress Enter to continue...")
+
+def view_high_scores():
+    print("\nHIGH SCORES")
+    print("=" * 60)
+    
+    try:
+        from database import Database
+        db = Database()
+        
+        scores = db.get_high_scores(10)
+        
+        if scores:
+            print(f"\n{'Rank':<6} {'Name':<20} {'Score':<10} {'Time':<12} {'Date'}")
+            print("-" * 60)
+            
+            for i, (name, score, time_taken, date_played) in enumerate(scores, 1):
+                date_str = date_played.strftime("%Y-%m-%d")
+                print(f"{i:<6} {name:<20} {score:<10} {time_taken:>6.2f}s     {date_str}")
+        else:
+            print("\nNo scores recorded yet!")
+            print("Play the game and save your score to see it here.")
+        
+        db.close()
+        
+    except Exception as e:
+        print(f"\nError accessing database: {e}")
+        print("\nNote: You need MySQL set up to view high scores.")
+        print("The game works fine without it though!")
+    
+    input("\nPress Enter to continue...")
+
+def show_help():
+    clear_screen()
+    print_header()
+    print("\nGAME INSTRUCTIONS")
+    print("=" * 60)
+    print("""
+OBJECTIVE:
+  Navigate from the starting position (blue circle) to the 
+  green GOAL tile. Collect golden coins along the way for 
+  bonus points!
+
+CONTROLS:
+  Arrow Keys or W/A/S/D - Move player
+  ESC                   - Quit game
+  R                     - Restart (after winning)
+
+SCORING:
+  - Each coin collected = 100 points
+  - Faster completion = Better ranking!
+
+FEATURES:
+  - Procedurally generated mazes (unique every time)
+  - Real-time timer
+  - Score tracking and high score leaderboard
+  - MySQL database integration for persistent scores
+
+TIPS:
+  - Remember your path to avoid dead ends
+  - Collect all coins for maximum score
+  - Try to beat your best time!
+
+TECHNICAL DETAILS:
+  - Language: Python 3.8+
+  - Graphics: Pygame 2.1+
+  - Algorithm: DFS-based maze generation
+  - Database: MySQL 8.0+
+
+TROUBLESHOOTING:
+  If you can't connect to database:
+    1. Check MySQL is running
+    2. Verify credentials in database.py
+    3. Or play without it - game still works!
+
+PROJECT CREDITS:
+  Abhik Garai, Anushtup Chatterjee,
+  Parthiv Pal, Shomili Saha (Class 12I)
+  
+  Delhi Public School, Ruby Park
+  Supervisor: Mr. Anirban Sinha
+  Principal: Mrs. Joyoti Chaudhuri
+""")
+    
+    input("\nPress Enter to continue...")
+
+def main():
+    while True:
+        clear_screen()
+        print_header()
+        print_menu()
+        
+        try:
+            choice = input("Enter your choice (1-6): ").strip()
+            
+            if choice == '1':
+                start_game()
+            elif choice == '2':
+                run_system_test()
+            elif choice == '3':
+                test_maze_gen()
+            elif choice == '4':
+                view_high_scores()
+            elif choice == '5':
+                show_help()
+            elif choice == '6':
+                clear_screen()
+                print("\nThank you for playing Maze Game!")
+                print("AISSCE Computer Science Project - DPS Ruby Park\n")
+                sys.exit(0)
+            else:
+                print("\nInvalid choice. Please enter 1-6.")
+                input("Press Enter to continue...")
+                
+        except KeyboardInterrupt:
+            clear_screen()
+            print("\n\nExiting...")
+            sys.exit(0)
+        except Exception as e:
+            print(f"\nError: {e}")
+            input("Press Enter to continue...")
+
+if __name__ == "__main__":
+    main()
+\end{lstlisting}
+
+\subsection{setup\_database.sql}
+
+\lstset{style=sqlstyle}
+\begin{lstlisting}
+CREATE DATABASE IF NOT EXISTS maze_game;
+
+USE maze_game;
+
+CREATE TABLE IF NOT EXISTS player_scores (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    score INT NOT NULL,
+    time_taken FLOAT NOT NULL,
+    date_played DATETIME NOT NULL,
+    INDEX idx_score (score DESC),
+    INDEX idx_date (date_played DESC)
+);
+
+INSERT INTO player_scores (name, score, time_taken, date_played) VALUES
+    ('Sample Player 1', 800, 45.5, NOW()),
+    ('Sample Player 2', 600, 52.3, NOW()),
+    ('Sample Player 3', 500, 65.8, NOW());
+
+SELECT * FROM player_scores ORDER BY score DESC;
+
+DESCRIBE player_scores;
+\end{lstlisting}
+
+\section{Conclusion}
+
+This project demonstrates practical software development using Python and MySQL. The game combines coding, logic, UI/UX, and database skills. It’s an educational tool and a foundation for advanced game development.
+
+\vspace{0.5cm}
+
+\begin{center}
+    \textbf{--- End of Report ---}
+\end{center}
+
+\end{document}
